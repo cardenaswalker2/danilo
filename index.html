@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obsolescencia del Conocimiento</title>
+    <!-- Fuentes Modernas -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #4f46e5; /* Indigo */
+            --secondary: #8b5cf6; /* Violeta */
+            --dark: #1e293b;
+            --text-gray: #475569;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --card-shadow: 0 10px 40px -10px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(-45deg, #eef2ff, #e0e7ff, #f3e8ff, #fff1f2);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- FORMAS DE FONDO FLOTANTES (BLOBS) --- */
+        .blob {
+            position: fixed;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: float 10s infinite ease-in-out;
+        }
+        .blob-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: #c7d2fe; animation-delay: 0s; }
+        .blob-2 { bottom: -10%; right: -10%; width: 600px; height: 600px; background: #ddd6fe; animation-delay: 2s; }
+        .blob-3 { top: 40%; left: 30%; width: 400px; height: 400px; background: #fbcfe8; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, -30px); }
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* --- HEADER --- */
+        header {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .class-badge {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 700;
+            background: linear-gradient(to right, #1e293b, #4f46e5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 40px;
+            line-height: 1.1;
+        }
+
+        .authors-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .author-card {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-weight: 600;
+            color: var(--dark);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .author-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .scroll-down {
+            margin-top: 80px;
+            animation: bounce 2s infinite;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* --- SECCIONES DE CONTENIDO --- */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        /* --- CARDS DE VIDRIO --- */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px -10px rgba(79, 70, 229, 0.15);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .feature-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .feature-box h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .icon-large {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- ESTILOS DE TEXTO --- */
+        p {
+            color: var(--text-gray);
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        strong {
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .highlight-quote {
+            font-size: 1.5rem;
+            font-weight: 300;
+            text-align: center;
+            color: var(--primary);
+            padding: 40px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            margin: 40px 0;
+            font-style: italic;
+        }
+
+        /* --- LISTAS ESTILIZADAS --- */
+        ul.styled-list {
+            list-style: none;
+        }
+        
+        ul.styled-list li {
+            background: white;
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        ul.styled-list li i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-right: 20px;
+            background: #f3e8ff;
+            padding: 10px;
+            border-radius: 50%;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .footer-line {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            margin: 20px auto;
+        }
+
+        /* --- ANIMACIONES DE ENTRADA --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .glass-card { padding: 30px; }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Blobs de fondo animado -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="container">
+        
+        <!-- HEADER -->
+        <header>
+            <div class="class-badge reveal">CLASE N° 2775 • SISTEMAS</div>
+            <h1 class="reveal">La Obsolescencia<br>Programada del<br>Conocimiento</h1>
+            
+            <div class="authors-container reveal">
+                <div class="author-card">David José Jacob Arroyo</div>
+                <div class="author-card">Cristian Jose De Avila Berrio</div>
+                <div class="author-card">Camilo Andres Torralbo Álvarez</div>
+                <div class="author-card">Alan Aquiles Cassiani Herrera</div>
+            </div>
+
+            <div style="margin-top: 30px; font-weight: 600; color: var(--text-gray);" class="reveal">
+                Profesor: Danilo Vargas Jimenez • 17 / Feb / 2026
+            </div>
+
+            <div class="scroll-down reveal" onclick="document.getElementById('cap1').scrollIntoView({behavior: 'smooth'})">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </header>
+
+        <!-- CAPÍTULO I -->
+        <section id="cap1" class="reveal">
+            <h2 class="section-title">01. Filosofía Pragmática</h2>
+            
+            <div class="glass-card">
+                <p>
+                    El primer capítulo establece las bases filosóficas y profesionales que definen a un desarrollo verdaderamente pragmático. Más que centrarse en herramientas o lenguajes específicos, los autores presentan una forma de pensar que convierte la programación en una disciplina de <strong>mejora continua</strong>.
+                </p>
+
+                <div class="content-grid">
+                    <div class="feature-box">
+                        <i class="fas fa-user-astronaut icon-large"></i>
+                        <h3>Responsabilidad Total</h3>
+                        <p>El programador pragmático no culpa a las herramientas. Asume la propiedad de su trabajo, comunica los problemas y propone soluciones.</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fas fa-layer-group icon-large"></i>
+                        <h3>Portafolio de Conocimiento</h3>
+                        <p>Como un inversionista, el desarrollador debe invertir en aprender nuevas tecnologías para evitar que su conocimiento "caduque".</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAPÍTULO II -->
+        <section class="reveal">
+            <h2 class="section-title">02. El Enfoque Práctico</h2>
+            
+            <div class="glass-card">
+                <div class="highlight-quote">
+                    "No basta con saber programar, hay que hacerlo de forma inteligente. El código debe ser fácil de entender y de mantener."
+                </div>
+
+                <p>
+                    Los autores explican que un desarrollador pragmático siempre busca soluciones simples. No se trata de escribir cosas complicadas para parecer más avanzado, sino de hacer que cualquier persona pueda leer el código sin sufrir.
+                </p>
+
+                <ul class="styled-list">
+                    <li>
+                        <i class="fas fa-copy"></i>
+                        <div>
+                            <strong>Evitar Duplicación:</strong> Cuando repites código, aumentas el riesgo de errores. Si cambias algo en un lugar y olvidas el otro, el sistema falla.
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-robot"></i>
+                        <div>
+                            <strong>Automatizar:</strong> Un buen programador crea scripts para tareas repetitivas, ahorrando esfuerzo y tiempo.
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-sync-alt"></i>
+                        <div>
+                            <strong>Adaptabilidad:</strong> El software siempre cambiará. Debemos diseñar sistemas flexibles que no se rompan al modificarlos.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- CAPÍTULO VI -->
+        <section class="reveal">
+            <h2 class="section-title">06. Concurrencia y Diseño</h2>
+            
+            <div class="glass-card">
+                <p>
+                    La concurrencia no depende de un lenguaje o framework, sino de cómo se <strong>entiende el sistema</strong>. El reto actual no es aprender herramientas, sino comprender las ideas para resolver problemas complejos.
+                </p>
+                
+                <div class="feature-box" style="border-left-color: var(--secondary); background: #f8fafc;">
+                    <h3>El Enfoque Correcto</h3>
+                    <p>
+                        Los sistemas deben pensarse como <strong>partes independientes</strong> que trabajan juntas. Aunque cada lenguaje maneje la concurrencia distinto, siempre es necesario:
+                    </p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px;">
+                        <span class="class-badge" style="margin:0; font-size: 0.8rem;">Repartir responsabilidades</span>
+                        <span class="class-badge" style="margin:0; font-size: 0.8rem;">Coordinación clara</span>
+                        <span class="class-badge" style="margin:0; font-size: 0.8rem;">Proteger datos compartidos</span>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 20px;">
+                    Quien entienda estos principios puede adaptarse con facilidad. Quien solo sabe usar una herramienta específica, queda limitado cuando esta deja de utilizarse.
+                </p>
+            </div>
+        </section>
+
+        <!-- CONCLUSIÓN -->
+        <section class="reveal" style="text-align: center;">
+            <div class="glass-card" style="background: linear-gradient(135deg, white, #f0fdfa);">
+                <h2 style="font-family: 'Space Grotesk'; font-size: 2.5rem; margin-bottom: 20px; color: var(--dark);">Conclusión Final</h2>
+                
+                <p style="text-align: center; max-width: 800px; margin: 0 auto;">
+                    Esto se relaciona directamente con la <strong>obsolescencia del conocimiento</strong>. Aprender únicamente a usar herramientas hace que el conocimiento se vuelva viejo rápidamente.
+                </p>
+                
+                <br>
+                
+                <p style="text-align: center; font-size: 1.3rem; font-weight: 500; color: var(--primary);">
+                    "El valor de un profesional no está en memorizar comandos, sino en su capacidad para pensar, analizar y estructurar soluciones."
+                </p>
+                
+                <p style="text-align: center; font-size: 0.9rem; margin-top: 20px; color: var(--text-gray);">
+                    En un entorno que cambia todo el tiempo, esta habilidad es la única que evita que el conocimiento quede obsoleto.
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="footer-line"></div>
+        <p>&copy; 2026 Fundación Universitaria Tecnológico Comfenalco</p>
+        <p>Trabajo presentado para la materia Electiva II</p>
+    </footer>
+
+    <script>
+        // --- LOGICA DE ANIMACIÓN AL HACER SCROLL ---
+        const observerOptions = {
+            threshold: 0.15 // Se activa cuando el 15% del elemento es visible
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
